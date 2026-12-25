@@ -102,6 +102,9 @@ class TableInheritance implements GeneratorInterface
         return $registry;
     }
 
+    /**
+     * @return EntitySchema<*>
+     */
     private function getParent(Registry $registry, string $role): EntitySchema
     {
         foreach ($registry as $entity) {
@@ -120,6 +123,12 @@ class TableInheritance implements GeneratorInterface
         throw new AnnotationException(\sprintf('The entity could not be found for the role `%s`.', $role));
     }
 
+    /**
+     * @param EntitySchema<*> $entity
+     * @param EntitySchema<*> $parent
+     *
+     * @return EntitySchema<*>|null
+     */
     private function initInheritance(
         Inheritance $inheritance,
         EntitySchema $entity,
@@ -171,6 +180,7 @@ class TableInheritance implements GeneratorInterface
     /**
      * @template T
      *
+     * @param EntitySchema<*> $entity
      * @param class-string<T> $name
      *
      * @return T|null
@@ -188,6 +198,8 @@ class TableInheritance implements GeneratorInterface
 
     /**
      * Removes parent entity fields from given entity except Primary key.
+     *
+     * @param EntitySchema<*> $entity
      */
     private function removeJtiExtraFields(EntitySchema $entity): void
     {
@@ -210,6 +222,8 @@ class TableInheritance implements GeneratorInterface
 
     /**
      * Removes non STI child entity fields from given entity.
+     *
+     * @param EntitySchema<*> $entity
      */
     private function removeStiExtraFields(EntitySchema $entity, array $allowedEntities): void
     {
@@ -224,6 +238,9 @@ class TableInheritance implements GeneratorInterface
         }
     }
 
+    /**
+     * @param EntitySchema<*> $entity
+     */
     private function addForeignKey(
         Inheritance\JoinedTable $annotation,
         EntitySchema $entity,
@@ -257,6 +274,11 @@ class TableInheritance implements GeneratorInterface
             ->onDelete($annotation->getFkAction());
     }
 
+    /**
+     * @param EntitySchema<*> $schema
+     *
+     * @return EntitySchema<*>
+     */
     private function getParentForForeignKey(EntitySchema $schema, Registry $registry): EntitySchema
     {
         $parentSchema = $schema->getInheritance();
@@ -280,6 +302,10 @@ class TableInheritance implements GeneratorInterface
         return $schema;
     }
 
+    /**
+     * @param EntitySchema<*> $entity
+     * @param EntitySchema<*> $parent
+     */
     private function getOuterFields(
         EntitySchema $entity,
         EntitySchema $parent,
@@ -298,6 +324,9 @@ class TableInheritance implements GeneratorInterface
         return $parent->getPrimaryFields();
     }
 
+    /**
+     * @param EntitySchema<*> $child
+     */
     private function getTableName(EntitySchema $child, Registry $registry): ?string
     {
         $childClass = $child->getClass();
@@ -317,6 +346,9 @@ class TableInheritance implements GeneratorInterface
         return \in_array($childClass, $entities, true) ? $parent->getTableName() : $child->getTableName();
     }
 
+    /**
+     * @param EntitySchema<*> $child
+     */
     private function getDatabase(EntitySchema $child, Registry $registry): ?string
     {
         $childClass = $child->getClass();

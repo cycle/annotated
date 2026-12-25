@@ -196,6 +196,7 @@ final class Entities implements GeneratorInterface
     }
 
     /**
+     * @param EntitySchema<*> $entity
      * @param array<non-empty-string> $columns
      *
      * @return array<non-empty-string>

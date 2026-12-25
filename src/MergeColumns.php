@@ -54,7 +54,8 @@ final class MergeColumns implements GeneratorInterface
     }
 
     /**
-     * @param class-string|null  $class
+     * @param EntitySchema<*> $e
+     * @param class-string|null $class
      */
     private function copy(EntitySchema $e, ?string $class): void
     {
@@ -92,6 +93,9 @@ final class MergeColumns implements GeneratorInterface
         $this->generator->initColumns($e, $columns, $class);
     }
 
+    /**
+     * @param \ReflectionClass<*> $class
+     */
     private function getColumns(\ReflectionClass $class): array
     {
         $columns = [];

@@ -164,10 +164,6 @@
       <code><![CDATA[$value]]></code>
       <code><![CDATA[$value]]></code>
     </MixedArgument>
-    <MixedArgumentTypeCoercion>
-      <code><![CDATA[$columnName]]></code>
-      <code><![CDATA[$propertyName]]></code>
-    </MixedArgumentTypeCoercion>
     <MixedAssignment>
       <code><![CDATA[$v]]></code>
       <code><![CDATA[$value]]></code>
@@ -248,7 +244,6 @@
     <MixedAssignment>
       <code><![CDATA[$column]]></code>
       <code><![CDATA[$expression]]></code>
-      <code><![CDATA[$order]]></code>
     </MixedAssignment>
     <PossiblyNullArgument>
       <code><![CDATA[$child->getRole()]]></code>
