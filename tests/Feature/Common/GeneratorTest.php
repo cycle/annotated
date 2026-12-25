@@ -19,6 +19,8 @@ use Cycle\Annotated\Tests\Fixtures\Fixtures1\WithTable;
 use Cycle\Schema\Generator\RenderTables;
 use Cycle\Schema\Generator\SyncTables;
 use Cycle\Schema\Registry;
+use Cycle\Testing\Database\Attribute\ExceptDriver;
+use Cycle\Testing\Database\Driver;
 use Doctrine\Common\Annotations\AnnotationReader as DoctrineAnnotationReader;
 use Spiral\Attributes\AnnotationReader;
 use Spiral\Attributes\AttributeReader;
@@ -70,6 +72,8 @@ final class GeneratorTest extends BaseTestCase
     }
 
     #[Test]
+    // The MySQL driver does not support sorted index columns on MariaDB, and Fixtures10 declares `id DESC`.
+    #[ExceptDriver(Driver::MariaDB)]
     public function testCreateGeneratorsWithCustomMergeReader(): void
     {
         $reader = new MergeReader([new AnnotationReader(), new AttributeReader()]);

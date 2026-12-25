@@ -16,6 +16,8 @@ use Cycle\Schema\Generator\ForeignKeys;
 use Cycle\Schema\Generator\RenderTables;
 use Cycle\Schema\Generator\SyncTables;
 use Cycle\Schema\Registry;
+use Cycle\Testing\Database\Attribute\ExceptDriver;
+use Cycle\Testing\Database\Driver;
 use Spiral\Attributes\AnnotationReader;
 use Spiral\Attributes\AttributeReader;
 use Spiral\Attributes\Composite\SelectiveReader;
@@ -249,6 +251,8 @@ final class TableTest extends BaseTestCase
 
     #[DataProvider('singularReadersProvider')]
     #[Test]
+    // The MySQL driver does not support sorted index columns on MariaDB.
+    #[ExceptDriver(Driver::MariaDB)]
     public function testOrderedIndexes(ReaderInterface $reader): void
     {
         $tokenizer = new Tokenizer(new TokenizerConfig([
