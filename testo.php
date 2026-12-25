@@ -8,8 +8,10 @@ use Cycle\Testing\ORM\OrmPlugin;
 
 return Config::forPackage('cycle/annotated', root: __DIR__)
     ->unit('tests/Unit')
+    // MariaDB runs the MySQL driver, so it takes the MySQL folder too.
     ->feature(
         'tests/Feature',
+        folders: ['mariadb' => 'MySQL'],
         layout: Layout::prefixed(['secondary' => 'secondary_']),
         plugins: [new OrmPlugin()],
     )
