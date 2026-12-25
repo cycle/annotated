@@ -56,6 +56,7 @@ final class MergeIndexes implements GeneratorInterface
     }
 
     /**
+     * @param Entity<*> $entity
      * @param Table\Index[] $indexes
      */
     public function renderIndexes(AbstractTable $table, Entity $entity, array $indexes): void
@@ -84,6 +85,8 @@ final class MergeIndexes implements GeneratorInterface
     }
 
     /**
+     * @param Entity<*> $entity
+     *
      * @return string[]
      */
     protected function mapColumns(Entity $entity, array $columns): array
@@ -91,6 +94,7 @@ final class MergeIndexes implements GeneratorInterface
         $result = [];
 
         foreach ($columns as $expression) {
+            /** @var 'ASC'|'DESC'|null $order */
             [$column, $order] = AbstractIndex::parseColumn($expression);
 
             $mappedName = $entity->getFields()->has($column)
@@ -105,7 +109,8 @@ final class MergeIndexes implements GeneratorInterface
     }
 
     /**
-     * @param class-string|null   $class
+     * @param Entity<*> $entity
+     * @param class-string|null $class
      */
     private function render(AbstractTable $table, Entity $entity, ?string $class): void
     {

@@ -42,6 +42,11 @@ final class Configurator
         $this->utils = new EntityUtils($this->reader);
     }
 
+    /**
+     * @param \ReflectionClass<*> $class
+     *
+     * @return EntitySchema<*>
+     */
     public function initEntity(Entity $ann, \ReflectionClass $class): EntitySchema
     {
         $e = new EntitySchema();
@@ -80,6 +85,11 @@ final class Configurator
         return $e;
     }
 
+    /**
+     * @param \ReflectionClass<*> $class
+     *
+     * @return EntitySchema<*>
+     */
     public function initEmbedding(Embeddable $emb, \ReflectionClass $class): EntitySchema
     {
         $e = new EntitySchema();
@@ -107,6 +117,10 @@ final class Configurator
         return $e;
     }
 
+    /**
+     * @param EntitySchema<*> $entity
+     * @param \ReflectionClass<*> $class
+     */
     public function initFields(EntitySchema $entity, \ReflectionClass $class, string $columnPrefix = ''): void
     {
         foreach ($class->getProperties() as $property) {
@@ -130,6 +144,10 @@ final class Configurator
         }
     }
 
+    /**
+     * @param EntitySchema<*> $entity
+     * @param \ReflectionClass<*> $class
+     */
     public function initRelations(EntitySchema $entity, \ReflectionClass $class): void
     {
         // Only STI/JTI children must skip relations declared by parent entities — for them, the parent table already
@@ -203,6 +221,10 @@ final class Configurator
         }
     }
 
+    /**
+     * @param EntitySchema<*> $entity
+     * @param \ReflectionClass<*> $class
+     */
     public function initModifiers(EntitySchema $entity, \ReflectionClass $class): void
     {
         $metadata = $this->getClassMetadata($class, SchemaModifierInterface::class);
@@ -216,7 +238,9 @@ final class Configurator
     }
 
     /**
+     * @param EntitySchema<*> $entity
      * @param Column[] $columns
+     * @param \ReflectionClass<*> $class
      */
     public function initColumns(EntitySchema $entity, array $columns, \ReflectionClass $class): void
     {
@@ -248,6 +272,9 @@ final class Configurator
         }
     }
 
+    /**
+     * @param \ReflectionClass<*> $class
+     */
     public function initField(string $name, Column $column, \ReflectionClass $class, string $columnPrefix): Field
     {
         $field = new Field();
@@ -289,6 +316,10 @@ final class Configurator
         return $field;
     }
 
+    /**
+     * @param EntitySchema<*> $entity
+     * @param \ReflectionClass<*> $class
+     */
     public function initForeignKeys(Entity $ann, EntitySchema $entity, \ReflectionClass $class): void
     {
         $foreignKeys = [];
@@ -327,6 +358,10 @@ final class Configurator
         }
     }
 
+    /**
+     * @param EntitySchema<*> $entity
+     * @param \ReflectionClass<*> $class
+     */
     public function initGeneratedFields(EntitySchema $entity, \ReflectionClass $class): void
     {
         foreach ($class->getProperties() as $property) {
@@ -345,6 +380,8 @@ final class Configurator
      * Resolve class or role name relative to the current class.
      *
      * @template TEntity of object
+     *
+     * @param \ReflectionClass<*> $class
      *
      * @psalm-return($name is class-string<TEntity>
      *     ? class-string<TEntity>
@@ -375,6 +412,9 @@ final class Configurator
         return \class_exists($name, true) || \interface_exists($name, true);
     }
 
+    /**
+     * @param \ReflectionClass<*> $class
+     */
     private function resolveTypecast(mixed $typecast, \ReflectionClass $class): mixed
     {
         if (\is_string($typecast) && \str_contains($typecast, '::')) {
@@ -398,6 +438,7 @@ final class Configurator
     /**
      * @template T
      *
+     * @param \ReflectionClass<*> $class
      * @param class-string<T> $name
      *
      * @return iterable<T>
@@ -445,6 +486,11 @@ final class Configurator
      * Entity classes may extend a base class and this function is needed route the properties from declaring class to the entity class.
      * The function stops only when the declaring class is truly found, it does not naively stop on first entity.
      * This behaviour makes it also functional in cases of Joined Table Inheritance on theoretically any number of nesting levels.
+     *
+     * @param \ReflectionClass<*> $currentClass
+     * @param \ReflectionClass<*> $declaringClass
+     *
+     * @return \ReflectionClass<*>
      */
     private function findOwningEntity(\ReflectionClass $currentClass, \ReflectionClass $declaringClass): \ReflectionClass
     {
