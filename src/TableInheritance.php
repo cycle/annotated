@@ -265,7 +265,12 @@ class TableInheritance implements GeneratorInterface
             }
         }
 
-        $registry->getTableSchema($parent)->index($outerFields->getColumnNames())->unique();
+        $outerColumns = $outerFields->getColumnNames();
+        // The outer key is either the parent's primary key, in its order, or a single column.
+        // The primary key already makes these columns unique; Oracle rejects a second unique key over them.
+        if ($outerColumns !== $parent->getPrimaryFields()->getColumnNames()) {
+            $registry->getTableSchema($parent)->index($outerColumns)->unique();
+        }
 
         $registry->getTableSchema($entity)
             ->foreignKey($entity->getPrimaryFields()->getColumnNames())
