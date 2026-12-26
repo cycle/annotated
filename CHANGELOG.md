@@ -1,5 +1,18 @@
 # Changelog
 
+## [4.7.1](https://github.com/cycle/annotated/compare/v4.7.0...v4.7.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **MergeIndexes:** drop a unique index that repeats a class-level primary key ([28e966f](https://github.com/cycle/annotated/commit/28e966fde06ac0835e82b3dc8c2e9ba3c8aec975))
+* **TableInheritance:** declare no unique index over the parent's primary key ([#153](https://github.com/cycle/annotated/issues/153)) ([28e966f](https://github.com/cycle/annotated/commit/28e966fde06ac0835e82b3dc8c2e9ba3c8aec975))
+
+
+### Dependencies
+
+* require cycle/testing ^1.0 ([6c42c51](https://github.com/cycle/annotated/commit/6c42c51879357ce6c2796edd2e835f05049a9383))
+
 ## [4.7.0](https://github.com/cycle/annotated/compare/v4.6.1...v4.7.0) (2026-11-21)
 
 
