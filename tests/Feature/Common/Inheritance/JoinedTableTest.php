@@ -132,6 +132,26 @@ final class JoinedTableTest extends BaseTestCase
 
     #[DataProvider('allReadersProvider')]
     #[Test]
+    public function testNoUniqueIndexOverParentPrimaryKey(ReaderInterface $reader): void
+    {
+        $registry = new Registry($this->dbal);
+        $this->compile($reader, registry: $registry);
+
+        // The declared schema, since SQLite does not reflect an index over the primary key.
+        $people = $registry->getTableSchema($registry->getEntity('person'));
+        Assert::false($people->hasIndex(['id']));
+        // An outer key other than the primary key keeps its unique index.
+        $suppliers = $registry->getTableSchema($registry->getEntity('supplier'));
+        $customIdIndexes = \array_values(\array_filter(
+            $suppliers->getIndexes(),
+            static fn(AbstractIndex $index): bool => $index->getColumns() === ['custom_id'],
+        ));
+        Assert::count($customIdIndexes, 1);
+        Assert::true($customIdIndexes[0]->isUnique());
+    }
+
+    #[DataProvider('allReadersProvider')]
+    #[Test]
     public function testJtiParentColumns(ReaderInterface $reader): void
     {
         $schema = $this->compile($reader, 'Fixtures21');
@@ -209,7 +229,7 @@ final class JoinedTableTest extends BaseTestCase
         );
     }
 
-    private function compile(ReaderInterface $reader, string $fixtures = 'Fixtures16'): array
+    private function compile(ReaderInterface $reader, string $fixtures = 'Fixtures16', ?Registry $registry = null): array
     {
         $tokenizer = new Tokenizer(
             new TokenizerConfig([
@@ -220,7 +240,7 @@ final class JoinedTableTest extends BaseTestCase
 
         $locator = $tokenizer->classLocator();
 
-        return (new Compiler())->compile(new Registry($this->dbal), [
+        return (new Compiler())->compile($registry ?? new Registry($this->dbal), [
             new ResetTables(),
             new Embeddings(new TokenizerEmbeddingLocator($locator, $reader), $reader),
             new Entities(new TokenizerEntityLocator($locator, $reader), $reader),
