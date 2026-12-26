@@ -28,18 +28,18 @@ final class MergeIndexes implements GeneratorInterface
 
     public function run(Registry $registry): Registry
     {
+        /** @var array<int, AbstractTable> $keyedTables Tables that got a class-level primary key. */
+        $keyedTables = [];
         foreach ($registry as $e) {
             if ($e->getClass() === null || !$registry->hasTable($e)) {
                 continue;
             }
 
-            $this->render($registry->getTableSchema($e), $e, $e->getClass());
-
-            // copy table declarations from related classes
-            $this->render($registry->getTableSchema($e), $e, $e->getMapper());
-            $this->render($registry->getTableSchema($e), $e, $e->getRepository());
-            $this->render($registry->getTableSchema($e), $e, $e->getSource());
-            $this->render($registry->getTableSchema($e), $e, $e->getScope());
+            // the entity class, then the table declarations of its related classes
+            $table = $registry->getTableSchema($e);
+            foreach ([$e->getClass(), $e->getMapper(), $e->getRepository(), $e->getSource(), $e->getScope()] as $class) {
+                $this->render($table, $e, $class) and $keyedTables[\spl_object_id($table)] = $table;
+            }
 
             foreach ($registry->getChildren($e) as $child) {
                 \assert($child->getRole() !== null);
@@ -48,8 +48,14 @@ final class MergeIndexes implements GeneratorInterface
                 } else {
                     $tableSchema = $registry->getTableSchema($e);
                 }
-                $this->render($tableSchema, $e, $child->getClass());
+                $this->render($tableSchema, $e, $child->getClass())
+                    and $keyedTables[\spl_object_id($tableSchema)] = $tableSchema;
             }
+        }
+
+        // After every render, so indexes declared after the key are seen and the key is complete.
+        foreach ($keyedTables as $table) {
+            $this->dropPrimaryKeyDuplicates($table);
         }
 
         return $registry;
@@ -109,19 +115,37 @@ final class MergeIndexes implements GeneratorInterface
     }
 
     /**
+     * The generators before this one did not see a class-level primary key and may have declared a unique index
+     * over its columns, in its order. Oracle rejects that second unique key. In another order the index stays:
+     * Oracle accepts it, and MySQL 8.4 needs a unique key in the order of a foreign key that references it.
+     * Only a class-level key is handled: generators see a key declared on the fields and do not repeat it.
+     */
+    private function dropPrimaryKeyDuplicates(AbstractTable $table): void
+    {
+        $primaryKeys = $table->getPrimaryKeys();
+        foreach ($table->getIndexes() as $index) {
+            if ($index->isUnique() && $index->getColumnsWithSort() === $primaryKeys) {
+                $table->dropIndex($primaryKeys);
+            }
+        }
+    }
+
+    /**
      * @param Entity<*> $entity
      * @param class-string|null $class
+     *
+     * @return bool Whether the class declares a primary key.
      */
-    private function render(AbstractTable $table, Entity $entity, ?string $class): void
+    private function render(AbstractTable $table, Entity $entity, ?string $class): bool
     {
         if ($class === null) {
-            return;
+            return false;
         }
 
         try {
             $reflection = new \ReflectionClass($class);
         } catch (\ReflectionException $e) {
-            return;
+            return false;
         }
 
         try {
@@ -148,10 +172,8 @@ final class MergeIndexes implements GeneratorInterface
             $indexes[] = $index;
         }
 
-        if ($indexes === []) {
-            return;
-        }
-
         $this->renderIndexes($table, $entity, $indexes);
+
+        return $primaryKey !== null;
     }
 }
