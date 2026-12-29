@@ -40,6 +40,7 @@ final class Entities implements GeneratorInterface
         $this->generator = new Configurator($this->reader, $tableNamingStrategy);
     }
 
+    #[\Override]
     public function run(Registry $registry): Registry
     {
         /** @var EntitySchema[] $children */
@@ -84,7 +85,7 @@ final class Entities implements GeneratorInterface
             $registry->register($e);
 
             $tableName = $e->getTableName();
-            \assert(!empty($tableName));
+            \assert($tableName !== null && $tableName !== '');
             $registry->linkTable($e, $e->getDatabase(), $tableName);
         }
 

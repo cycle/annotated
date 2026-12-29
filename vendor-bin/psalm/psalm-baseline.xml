@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.11.0@9e0d0f88bc0a4233357a9aeb4b32da060644e196">
+<files psalm-version="7.58.0@efe7d3f0782eee44f492459d9762e5baec21a38b">
   <file src="src/Annotation/Column.php">
     <DeprecatedClass>
       <code><![CDATA[NamedArgumentConstructor]]></code>
@@ -47,33 +47,21 @@
     <DeprecatedClass>
       <code><![CDATA[NamedArgumentConstructor]]></code>
     </DeprecatedClass>
-    <InvalidClassConstantType>
-      <code><![CDATA[TYPE]]></code>
-    </InvalidClassConstantType>
   </file>
   <file src="src/Annotation/Relation/Embedded.php">
     <DeprecatedClass>
       <code><![CDATA[NamedArgumentConstructor]]></code>
     </DeprecatedClass>
-    <InvalidClassConstantType>
-      <code><![CDATA[TYPE]]></code>
-    </InvalidClassConstantType>
   </file>
   <file src="src/Annotation/Relation/HasMany.php">
     <DeprecatedClass>
       <code><![CDATA[NamedArgumentConstructor]]></code>
     </DeprecatedClass>
-    <InvalidClassConstantType>
-      <code><![CDATA[TYPE]]></code>
-    </InvalidClassConstantType>
   </file>
   <file src="src/Annotation/Relation/HasOne.php">
     <DeprecatedClass>
       <code><![CDATA[NamedArgumentConstructor]]></code>
     </DeprecatedClass>
-    <InvalidClassConstantType>
-      <code><![CDATA[TYPE]]></code>
-    </InvalidClassConstantType>
   </file>
   <file src="src/Annotation/Relation/Inverse.php">
     <DeprecatedClass>
@@ -84,54 +72,39 @@
     <DeprecatedClass>
       <code><![CDATA[NamedArgumentConstructor]]></code>
     </DeprecatedClass>
-    <InvalidClassConstantType>
-      <code><![CDATA[TYPE]]></code>
-    </InvalidClassConstantType>
   </file>
   <file src="src/Annotation/Relation/Morphed/BelongsToMorphed.php">
     <DeprecatedClass>
       <code><![CDATA[NamedArgumentConstructor]]></code>
     </DeprecatedClass>
-    <InvalidClassConstantType>
-      <code><![CDATA[TYPE]]></code>
-    </InvalidClassConstantType>
   </file>
   <file src="src/Annotation/Relation/Morphed/MorphedHasMany.php">
     <DeprecatedClass>
       <code><![CDATA[NamedArgumentConstructor]]></code>
     </DeprecatedClass>
-    <InvalidClassConstantType>
-      <code><![CDATA[TYPE]]></code>
-    </InvalidClassConstantType>
   </file>
   <file src="src/Annotation/Relation/Morphed/MorphedHasOne.php">
     <DeprecatedClass>
       <code><![CDATA[NamedArgumentConstructor]]></code>
     </DeprecatedClass>
-    <InvalidClassConstantType>
-      <code><![CDATA[TYPE]]></code>
-    </InvalidClassConstantType>
   </file>
   <file src="src/Annotation/Relation/Morphed/RefersToMorphed.php">
     <DeprecatedClass>
       <code><![CDATA[NamedArgumentConstructor]]></code>
     </DeprecatedClass>
-    <InvalidClassConstantType>
-      <code><![CDATA[TYPE]]></code>
-    </InvalidClassConstantType>
   </file>
   <file src="src/Annotation/Relation/RefersTo.php">
     <DeprecatedClass>
       <code><![CDATA[NamedArgumentConstructor]]></code>
     </DeprecatedClass>
-    <InvalidClassConstantType>
-      <code><![CDATA[TYPE]]></code>
-    </InvalidClassConstantType>
   </file>
   <file src="src/Annotation/Relation/Relation.php">
-    <MixedReturnStatement>
+    <LessSpecificReturnStatement>
       <code><![CDATA[static::TYPE]]></code>
-    </MixedReturnStatement>
+    </LessSpecificReturnStatement>
+    <MoreSpecificReturnType>
+      <code><![CDATA[non-empty-string]]></code>
+    </MoreSpecificReturnType>
   </file>
   <file src="src/Annotation/Table.php">
     <DeprecatedClass>
@@ -147,9 +120,6 @@
     <DeprecatedClass>
       <code><![CDATA[NamedArgumentConstructor]]></code>
     </DeprecatedClass>
-    <MixedArgumentTypeCoercion>
-      <code><![CDATA[$columns]]></code>
-    </MixedArgumentTypeCoercion>
   </file>
   <file src="src/Configurator.php">
     <ArgumentTypeCoercion>
@@ -165,17 +135,11 @@
       <code><![CDATA[$value]]></code>
     </MixedArgument>
     <MixedAssignment>
-      <code><![CDATA[$v]]></code>
       <code><![CDATA[$value]]></code>
       <code><![CDATA[$value]]></code>
     </MixedAssignment>
-    <RedundantConditionGivenDocblockType>
-      <code><![CDATA[\assert($meta instanceof RelationAnnotation\RelationInterface)]]></code>
-      <code><![CDATA[\assert($meta instanceof SchemaModifierInterface)]]></code>
-    </RedundantConditionGivenDocblockType>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[empty($propertyName)]]></code>
-      <code><![CDATA[empty($resolvedTarget)]]></code>
     </RiskyTruthyFalsyComparison>
   </file>
   <file src="src/Entities.php">
@@ -190,64 +154,14 @@
     <MixedAssignment>
       <code><![CDATA[$through]]></code>
     </MixedAssignment>
-    <RiskyTruthyFalsyComparison>
-      <code><![CDATA[empty($tableName)]]></code>
-    </RiskyTruthyFalsyComparison>
-  </file>
-  <file src="src/Exception/AnnotationRequiredArgumentsException.php">
-    <UnsafeInstantiation>
-      <code><![CDATA[new static(
-            sprintf(
-                'Some of required arguments [`%s`] is missed on `%s.%s.`',
-                implode('`, `', $requiredArguments),
-                $property->getDeclaringClass()->getName(),
-                $property->getName(),
-            ),
-            (int) $e->getCode(),
-            $e,
-        )]]></code>
-    </UnsafeInstantiation>
-  </file>
-  <file src="src/Exception/AnnotationWrongTypeArgumentException.php">
-    <UnsafeInstantiation>
-      <code><![CDATA[new static(
-            sprintf(
-                'Some of arguments has a wrong type on `%s.%s.`. Error: `%s`',
-                $property->getDeclaringClass()->getName(),
-                $property->getName(),
-                $e->getMessage(),
-            ),
-            (int) $e->getCode(),
-            $e,
-        )]]></code>
-    </UnsafeInstantiation>
-  </file>
-  <file src="src/Locator/TokenizerEntityLocator.php">
-    <RedundantConditionGivenDocblockType>
-      <code><![CDATA[$attribute !== null]]></code>
-    </RedundantConditionGivenDocblockType>
   </file>
   <file src="src/MergeColumns.php">
     <MixedArgumentTypeCoercion>
-      <code><![CDATA[$columns]]></code>
       <code><![CDATA[static fn(string $field): bool => !$e->getFields()->has($field)]]></code>
     </MixedArgumentTypeCoercion>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[empty($name)]]></code>
     </RiskyTruthyFalsyComparison>
-  </file>
-  <file src="src/MergeIndexes.php">
-    <MixedArgument>
-      <code><![CDATA[$column]]></code>
-      <code><![CDATA[$expression]]></code>
-    </MixedArgument>
-    <MixedAssignment>
-      <code><![CDATA[$column]]></code>
-      <code><![CDATA[$expression]]></code>
-    </MixedAssignment>
-    <PossiblyNullArgument>
-      <code><![CDATA[$child->getRole()]]></code>
-    </PossiblyNullArgument>
   </file>
   <file src="src/ReaderFactory.php">
     <DeprecatedClass>
@@ -255,14 +169,6 @@
     </DeprecatedClass>
   </file>
   <file src="src/TableInheritance.php">
-    <MixedArgument>
-      <code><![CDATA[$column]]></code>
-      <code><![CDATA[$column]]></code>
-    </MixedArgument>
-    <MixedAssignment>
-      <code><![CDATA[$column]]></code>
-      <code><![CDATA[$column]]></code>
-    </MixedAssignment>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[$outerKey]]></code>
       <code><![CDATA[empty($tableName)]]></code>

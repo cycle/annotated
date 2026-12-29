@@ -166,8 +166,6 @@ final class Configurator
             $metadata = $this->getPropertyMetadata($property, RelationAnnotation\RelationInterface::class);
 
             foreach ($metadata as $meta) {
-                \assert($meta instanceof RelationAnnotation\RelationInterface);
-
                 $target = $meta->getTarget();
                 if ($target === null) {
                     throw new AnnotationException(
@@ -178,7 +176,7 @@ final class Configurator
                 $relation = new Relation();
 
                 $resolvedTarget = $this->resolveName($target, $class);
-                \assert(!empty($resolvedTarget));
+                \assert($resolvedTarget !== '');
                 $relation->setTarget($resolvedTarget);
 
                 $relation->setType($meta->getType());
@@ -230,8 +228,6 @@ final class Configurator
         $metadata = $this->getClassMetadata($class, SchemaModifierInterface::class);
 
         foreach ($metadata as $meta) {
-            \assert($meta instanceof SchemaModifierInterface);
-
             // need relation definition
             $entity->addSchemaModifier($meta);
         }
@@ -309,6 +305,7 @@ final class Configurator
             $field->getAttributes()->set('readonlySchema', true);
         }
 
+        /** @var mixed $v */
         foreach ($column->getAttributes() as $k => $v) {
             $field->getAttributes()->set($k, $v);
         }

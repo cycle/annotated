@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Cycle\Annotated\Exception;
 
+/**
+ * @psalm-consistent-constructor
+ */
 class AnnotationWrongTypeArgumentException extends AnnotationException
 {
     public static function createFor(\ReflectionProperty $property, \Throwable $e): static

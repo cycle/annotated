@@ -26,6 +26,7 @@ final class MergeIndexes implements GeneratorInterface
         $this->reader = ReaderFactory::create($reader);
     }
 
+    #[\Override]
     public function run(Registry $registry): Registry
     {
         /** @var array<int, AbstractTable> $keyedTables Tables that got a class-level primary key. */
@@ -42,8 +43,9 @@ final class MergeIndexes implements GeneratorInterface
             }
 
             foreach ($registry->getChildren($e) as $child) {
-                \assert($child->getRole() !== null);
-                if (!$child->isChildOfSingleTableInheritance() && $registry->hasEntity($child->getRole())) {
+                $role = $child->getRole();
+                \assert($role !== null);
+                if (!$child->isChildOfSingleTableInheritance() && $registry->hasEntity($role)) {
                     $tableSchema = $registry->getTableSchema($child);
                 } else {
                     $tableSchema = $registry->getTableSchema($e);
@@ -92,6 +94,7 @@ final class MergeIndexes implements GeneratorInterface
 
     /**
      * @param Entity<*> $entity
+     * @param non-empty-string[] $columns
      *
      * @return string[]
      */
@@ -100,7 +103,10 @@ final class MergeIndexes implements GeneratorInterface
         $result = [];
 
         foreach ($columns as $expression) {
-            /** @var 'ASC'|'DESC'|null $order */
+            /**
+             * @var string $column
+             * @var 'ASC'|'DESC'|null $order
+             */
             [$column, $order] = AbstractIndex::parseColumn($expression);
 
             $mappedName = $entity->getFields()->has($column)

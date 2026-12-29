@@ -29,6 +29,7 @@ class TableInheritance implements GeneratorInterface
         $this->utils = new EntityUtils($this->reader);
     }
 
+    #[\Override]
     public function run(Registry $registry): Registry
     {
         /** @var EntitySchema[] $found */
@@ -253,12 +254,14 @@ class TableInheritance implements GeneratorInterface
         $parent = $this->getParentForForeignKey($entity, $registry);
         $outerFields = $this->getOuterFields($entity, $parent, $annotation);
 
+        /** @var string $column FieldMap::getColumnNames() declares no element type */
         foreach ($outerFields->getColumnNames() as $column) {
             if (!$registry->getTableSchema($parent)->hasColumn($column)) {
                 return;
             }
         }
 
+        /** @var string $column */
         foreach ($entity->getPrimaryFields()->getColumnNames() as $column) {
             if (!$registry->getTableSchema($entity)->hasColumn($column)) {
                 return;

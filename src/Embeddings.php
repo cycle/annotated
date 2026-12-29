@@ -29,6 +29,7 @@ final class Embeddings implements GeneratorInterface
         $this->generator = new Configurator($this->reader);
     }
 
+    #[\Override]
     public function run(Registry $registry): Registry
     {
         foreach ($this->locator->getEmbeddings() as $embedding) {

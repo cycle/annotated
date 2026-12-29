@@ -6,7 +6,7 @@ namespace Cycle\Annotated\Annotation\Relation;
 
 abstract class Relation implements RelationInterface
 {
-    // relation type
+    /** @var string Relation type, declared by each concrete relation */
     protected const TYPE = '';
 
     /**
@@ -21,6 +21,7 @@ abstract class Relation implements RelationInterface
     /**
      * @return non-empty-string
      */
+    #[\Override]
     public function getType(): string
     {
         return static::TYPE;
@@ -29,6 +30,7 @@ abstract class Relation implements RelationInterface
     /**
      * @return non-empty-string|null
      */
+    #[\Override]
     public function getTarget(): ?string
     {
         return $this->target;
@@ -42,6 +44,7 @@ abstract class Relation implements RelationInterface
         return $this->load;
     }
 
+    #[\Override]
     public function getOptions(): array
     {
         $options = \get_object_vars($this);
