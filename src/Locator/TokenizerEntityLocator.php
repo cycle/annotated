@@ -22,12 +22,13 @@ final class TokenizerEntityLocator implements EntityLocatorInterface
         $this->reader = ReaderFactory::create($reader);
     }
 
+    #[\Override]
     public function getEntities(): array
     {
         $entities = [];
         foreach ($this->classes->getClasses() as $class) {
             try {
-                /** @var Attribute $attribute */
+                /** @var Attribute|null $attribute */
                 $attribute = $this->reader->firstClassMetadata($class, Attribute::class);
             } catch (\Exception $e) {
                 throw new AnnotationException($e->getMessage(), (int) $e->getCode(), $e);

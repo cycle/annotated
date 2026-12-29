@@ -22,6 +22,7 @@ final class TokenizerEmbeddingLocator implements EmbeddingLocatorInterface
         $this->reader = ReaderFactory::create($reader);
     }
 
+    #[\Override]
     public function getEmbeddings(): array
     {
         $embeddings = [];

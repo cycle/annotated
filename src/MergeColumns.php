@@ -30,6 +30,7 @@ final class MergeColumns implements GeneratorInterface
         $this->utils = $utils ?? new EntityUtils($this->reader);
     }
 
+    #[\Override]
     public function run(Registry $registry): Registry
     {
         foreach ($registry as $e) {
@@ -95,6 +96,8 @@ final class MergeColumns implements GeneratorInterface
 
     /**
      * @param \ReflectionClass<*> $class
+     *
+     * @return array<array-key, Column>
      */
     private function getColumns(\ReflectionClass $class): array
     {

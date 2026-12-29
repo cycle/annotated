@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Cycle\Annotated\Exception;
 
+/**
+ * @psalm-consistent-constructor
+ */
 class AnnotationRequiredArgumentsException extends AnnotationException
 {
     /**

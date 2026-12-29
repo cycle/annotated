@@ -35,6 +35,7 @@ class Embedded extends Relation
         parent::__construct($target, $load);
     }
 
+    #[\Override]
     public function getInverse(): ?Inverse
     {
         return null;

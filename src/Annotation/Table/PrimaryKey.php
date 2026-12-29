@@ -15,6 +15,9 @@ use Spiral\Attributes\NamedArgumentConstructor;
 #[\Attribute(\Attribute::TARGET_CLASS), NamedArgumentConstructor]
 class PrimaryKey extends Index
 {
+    /**
+     * @param non-empty-string[] $columns
+     */
     public function __construct(array $columns = [])
     {
         $unique = true;

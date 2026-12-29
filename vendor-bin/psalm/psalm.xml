@@ -21,16 +21,26 @@
         </ignoreFiles>
     </projectFiles>
     <issueHandlers>
-        <PossiblyUnusedMethod errorLevel="suppress"/>
         <!-- Making public classes final would break BC for users who extend them -->
         <ClassMustBeFinal errorLevel="suppress"/>
-        <UnusedClass errorLevel="suppress"/>
-        <MissingOverrideAttribute errorLevel="suppress"/>
+        <!-- Typed class constants need PHP 8.3, the package supports 8.2 -->
         <MissingClassConstType errorLevel="suppress"/>
+        <!-- An IDE-only attribute from jetbrains/phpstorm-attributes, which the package does not install -->
         <UndefinedAttributeClass>
             <errorLevel type="suppress">
                 <referencedClass name="JetBrains\PhpStorm\ExpectedValues" />
             </errorLevel>
         </UndefinedAttributeClass>
     </issueHandlers>
+    <forbiddenFunctions>
+        <function name="dd"/>
+        <function name="exit"/>
+        <function name="die"/>
+        <function name="var_dump"/>
+        <function name="echo"/>
+        <function name="print"/>
+        <function name="trap"/>
+        <function name="td"/>
+        <function name="tr"/>
+    </forbiddenFunctions>
 </psalm>
