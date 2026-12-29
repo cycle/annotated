@@ -38,9 +38,9 @@
     ],
     "require": {
         "php": ">=8.2",
-        "cycle/database": "^2.24",
+        "cycle/database": "^2.25",
         "cycle/orm": "^2.19",
-        "cycle/schema-builder": "^2.13",
+        "cycle/schema-builder": "^2.13.2",
         "spiral/attributes": "^3.1",
         "spiral/tokenizer": "^3.17",
         "doctrine/inflector": "^2.1"
@@ -94,6 +94,10 @@
         ],
         "test:mysql": "testo --suite=Feature/MySQL --suite=Acceptance/MySQL --suite=Regression/MySQL",
         "test:new-case": "cycle-testing new-case --template=orm-attributes",
+        "test:oracle": [
+            "@putenv DB_DRIVERS=oracle",
+            "testo --suite=Feature/Oracle --suite=Acceptance/Oracle --suite=Regression/Oracle"
+        ],
         "test:postgres": "testo --suite=Feature/Postgres --suite=Acceptance/Postgres --suite=Regression/Postgres",
         "test:sqlite": "testo --suite=Feature/SQLite --suite=Acceptance/SQLite --suite=Regression/SQLite",
         "test:sqlserver": "testo --suite=Feature/SQLServer --suite=Acceptance/SQLServer --suite=Regression/SQLServer",
