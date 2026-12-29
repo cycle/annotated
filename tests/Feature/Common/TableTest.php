@@ -405,7 +405,7 @@ final class TableTest extends BaseTestCase
         Assert::same($expectedFk->getColumns(), ['inner_key']);
         Assert::same($expectedFk->getForeignKeys(), [$outerKey]);
         Assert::same($expectedFk->getDeleteRule(), 'CASCADE');
-        Assert::same($expectedFk->getUpdateRule(), 'CASCADE');
+        Assert::same($expectedFk->getUpdateRule(), $this->driver->pick(oracle: 'NO ACTION', default: 'CASCADE')); // Oracle has no ON UPDATE
         Assert::true($expectedFk->hasIndex());
     }
 }

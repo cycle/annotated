@@ -32,6 +32,8 @@ use Cycle\Schema\Generator\RenderTables;
 use Cycle\Schema\Generator\ResetTables;
 use Cycle\Schema\Generator\SyncTables;
 use Cycle\Schema\Registry;
+use Cycle\Testing\Database\Attribute\ExceptDriver;
+use Cycle\Testing\Database\Driver;
 use Spiral\Attributes\ReaderInterface;
 use Spiral\Tokenizer\Config\TokenizerConfig;
 use Spiral\Tokenizer\Tokenizer;
@@ -73,6 +75,8 @@ final class SingleTableTest extends BaseTestCase
 
     #[DataProvider('allReadersProvider')]
     #[Test]
+    // The column of a child class is NOT NULL in the shared table, which a parent row fails on Oracle: https://github.com/cycle/annotated/issues/155
+    #[ExceptDriver(Driver::Oracle)]
     public function testTableInheritance(ReaderInterface $reader): void
     {
         $tokenizer = new Tokenizer(
