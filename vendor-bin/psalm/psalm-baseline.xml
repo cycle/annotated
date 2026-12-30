@@ -146,11 +146,6 @@
     <MixedArgument>
       <code><![CDATA[$through]]></code>
     </MixedArgument>
-    <MixedArgumentTypeCoercion>
-      <code><![CDATA[empty($foreignKey->getOuterColumns())
-                    ? $targetEntity->getPrimaryFields()->getColumnNames()
-                    : $this->getColumnNames($targetEntity, $foreignKey->getOuterColumns())]]></code>
-    </MixedArgumentTypeCoercion>
     <MixedAssignment>
       <code><![CDATA[$through]]></code>
     </MixedAssignment>
