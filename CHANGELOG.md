@@ -1,5 +1,28 @@
 # Changelog
 
+## [4.7.1](https://github.com/cycle/annotated/compare/v4.7.0...v4.7.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **MergeIndexes:** drop a unique index that repeats a class-level primary key ([28e966f](https://github.com/cycle/annotated/commit/28e966fde06ac0835e82b3dc8c2e9ba3c8aec975))
+* **TableInheritance:** declare no unique index over the parent's primary key ([#153](https://github.com/cycle/annotated/issues/153)) ([28e966f](https://github.com/cycle/annotated/commit/28e966fde06ac0835e82b3dc8c2e9ba3c8aec975))
+
+
+### Documentation
+
+* pin the Codecov badge link to 4.x ([#159](https://github.com/cycle/annotated/issues/159)) ([7b0dc80](https://github.com/cycle/annotated/commit/7b0dc8085a4e709ff116dd4932ab4accd3eec866))
+
+
+### Dependencies
+
+* require cycle/testing ^1.0 ([6c42c51](https://github.com/cycle/annotated/commit/6c42c51879357ce6c2796edd2e835f05049a9383))
+
+
+### Code Refactoring
+
+* **psalm:** require Psalm 7.58 and work through the baseline ([#160](https://github.com/cycle/annotated/issues/160)) ([de39548](https://github.com/cycle/annotated/commit/de3954800738d21dfb2f24ab2af661898fb37469))
+
 ## [4.7.0](https://github.com/cycle/annotated/compare/v4.6.1...v4.7.0) (2026-11-21)
 
 
