@@ -423,9 +423,13 @@ final class Configurator
         }
 
         if (\is_string($typecast)) {
-            $typecast = $this->resolveName($typecast, $class);
-            if (\class_exists($typecast) && \method_exists($typecast, 'typecast')) {
-                $typecast = [$typecast, 'typecast'];
+            $resolved = $this->resolveName($typecast, $class);
+            if (\class_exists($resolved) && \method_exists($resolved, 'typecast')) {
+                return [$resolved, 'typecast'];
+            }
+
+            if (\is_subclass_of($resolved, \BackedEnum::class)) {
+                return $resolved;
             }
         }
 

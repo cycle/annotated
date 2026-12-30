@@ -16,6 +16,8 @@ use Cycle\Annotated\Tests\Fixtures\Configurator\AddressMapper;
 use Cycle\Annotated\Tests\Fixtures\Configurator\Author;
 use Cycle\Annotated\Tests\Fixtures\Configurator\Draft;
 use Cycle\Annotated\Tests\Fixtures\Configurator\Post;
+use Cycle\Annotated\Tests\Fixtures\Configurator\Price;
+use Cycle\Annotated\Tests\Fixtures\Configurator\Status;
 use Cycle\Annotated\Tests\Fixtures\Configurator\Sub\Comments;
 use Cycle\Annotated\Tests\Fixtures\Configurator\Sub\Typecaster as SubTypecaster;
 use Cycle\Annotated\Tests\Fixtures\Configurator\Typecaster;
@@ -198,6 +200,31 @@ final class ConfiguratorTest
         $field = $this->field(new Column(type: 'string', typecast: 'Sub/Typecaster::cast'));
 
         Assert::same($field->getTypecast(), [SubTypecaster::class, 'cast']);
+    }
+
+    #[DataSet(['typecaster'])]
+    #[DataSet(['Typecaster'])]
+    #[DataSet([Typecaster::class])]
+    #[DataSet(['int'])]
+    #[DataSet(['datetime'])]
+    #[DataSet(['strtoupper'])]
+    #[DataSet([[Typecaster::class, 'cast']])]
+    public function keepsATypecastRuleThatNamesNoCastingClass(mixed $typecast): void
+    {
+        $field = $this->field(new Column(type: 'string', typecast: $typecast));
+
+        Assert::same($field->getTypecast(), $typecast);
+    }
+
+    #[DataSet(['Status', Status::class])]
+    #[DataSet([Status::class, Status::class])]
+    #[DataSet(['Price', [Price::class, 'typecast']])]
+    #[DataSet([Price::class, [Price::class, 'typecast']])]
+    public function resolvesATypecastWrittenAsACastingClass(string $typecast, string|array $expected): void
+    {
+        $field = $this->field(new Column(type: 'string', typecast: $typecast));
+
+        Assert::same($field->getTypecast(), $expected);
     }
 
     public function makesANullableColumnDefaultToNull(): void
