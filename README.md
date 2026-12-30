@@ -385,6 +385,6 @@ composer test              # every suite; a driver whose server is down is skipp
 composer db:down
 ```
 
-`composer test:mysql`, `test:postgres` and `test:sqlserver` run one driver. MariaDB and Oracle are opt-in: `composer db:up -- mariadb`,
-then `composer test:mariadb` (the same for `oracle`). To reproduce a new issue, generate a case:
+`composer test:mysql`, `test:postgres` and `test:sqlserver` run one driver. MariaDB, Oracle and Firebird are opt-in: `composer db:up -- mariadb`,
+then `composer test:mariadb` (the same for `oracle` and `firebird`). To reproduce a new issue, generate a case:
 `composer test:new-case -- 123` writes `tests/Regression/Issue123`.
