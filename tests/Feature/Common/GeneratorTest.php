@@ -72,8 +72,9 @@ final class GeneratorTest extends BaseTestCase
     }
 
     #[Test]
-    // The MySQL driver does not support sorted index columns on MariaDB, and Fixtures10 declares `id DESC`.
-    #[ExceptDriver(Driver::MariaDB)]
+    // Fixtures10 declares `id DESC` next to an ascending column: the MySQL driver does not support sorted index
+    // columns on MariaDB, and a Firebird index sorts all its columns one way.
+    #[ExceptDriver(Driver::MariaDB, Driver::Firebird)]
     public function testCreateGeneratorsWithCustomMergeReader(): void
     {
         $reader = new MergeReader([new AnnotationReader(), new AttributeReader()]);

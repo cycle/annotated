@@ -251,8 +251,9 @@ final class TableTest extends BaseTestCase
 
     #[DataProvider('singularReadersProvider')]
     #[Test]
-    // The MySQL driver does not support sorted index columns on MariaDB.
-    #[ExceptDriver(Driver::MariaDB)]
+    // The MySQL driver does not support sorted index columns on MariaDB, and a Firebird index sorts all its
+    // columns one way.
+    #[ExceptDriver(Driver::MariaDB, Driver::Firebird)]
     public function testOrderedIndexes(ReaderInterface $reader): void
     {
         $tokenizer = new Tokenizer(new TokenizerConfig([
